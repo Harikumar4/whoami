@@ -19,8 +19,9 @@ export default function Contact() {
 
       <section className="sec center contact" id="contact">
         <div className="label reveal">// contact</div>
-        <h2 className="serif huge reveal">
-          Let's build something that <em>remembers.</em>
+        <h2 className="serif huge contact-h reveal">
+          My agents reply instantly.
+          <br />I reply <em>eventually.</em>
         </h2>
         <a className="mail reveal" href={`mailto:${profile.email}`}>
           {profile.email}
