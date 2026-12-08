@@ -1,7 +1,7 @@
 // All site content lives here, so updating the portfolio never means touching layout code.
 
 export const profile = {
-  name: "Harikumar T",
+  name: "Harikumar",
   email: "harikumar.st4@gmail.com",
   github: "https://github.com/Harikumar4",
   linkedin: "https://www.linkedin.com/in/hari-kumar4",
