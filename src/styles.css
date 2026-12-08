@@ -67,26 +67,53 @@ button { font: inherit; color: inherit; }
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity .9s ease, transform .9s ease; }
 .reveal.in { opacity: 1; transform: none; }
 
-/* ───────── experience: harmonize ───────── */
-.harm { position: relative; margin-top: 48px; height: 440px; border-radius: 20px; overflow: hidden; display: grid; grid-template-columns: repeat(4, 1fr); user-select: none; }
-.band { border: 0; cursor: pointer; text-align: left; padding: 22px; display: flex; flex-direction: column; gap: 6px; color: #fff; transition: background .4s, filter .3s; }
-.band:hover { filter: brightness(1.04); }
-.band-name { font-size: 28px; line-height: 1.05; text-shadow: 0 1px 12px rgba(0,0,0,.12); }
-.band-date { font: 11px var(--mono); opacity: .9; }
-.band.is-active .band-name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
-.me-card { position: absolute; z-index: 3; border-radius: 18px; display: grid; place-items: center; color: #fff; cursor: grab; touch-action: none;
-  box-shadow: 0 18px 40px rgba(0,0,0,.2); transition: left .45s cubic-bezier(.2,.8,.2,1), top .45s cubic-bezier(.2,.8,.2,1), background .35s, transform .2s; }
-.me-card span { font-size: 36px; }
-.me-card small { position: absolute; bottom: 10px; font: 10px var(--mono); opacity: .85; }
-.me-card.dragging { cursor: grabbing; transition: background .35s, transform .2s; transform: scale(1.04); }
-.job { margin-top: 18px; background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--c); border-radius: 14px; padding: 24px 28px; transition: border-color .4s, background .4s; }
-.job-head { display: flex; justify-content: space-between; gap: 20px; align-items: flex-start; }
-.job h3 { font-size: 32px; line-height: 1.1; }
-.job-co { color: var(--soft); margin-top: 4px; }
-.job-meta { font: 12px/1.7 var(--mono); color: var(--muted); text-align: right; white-space: nowrap; }
-.job ul { margin-top: 16px; padding-left: 0; list-style: none; display: grid; gap: 8px; }
-.job li { color: var(--soft); line-height: 1.6; padding-left: 18px; position: relative; }
-.job li::before { content: "→"; position: absolute; left: 0; color: var(--c); }
+/* ───────── experience: one row per role, each with its own visual ───────── */
+.xp { margin-top: 56px; display: grid; gap: 28px; }
+.xp-row { display: grid; grid-template-columns: 1fr 1.15fr; gap: 4vw; align-items: center; padding: 28px 0; border-top: 1px solid var(--line); }
+.xp-row.flip .xp-text { order: 2; }
+.xp-date { font: 12px/1.6 var(--mono); color: var(--muted); }
+.xp-text h3 { font-size: 36px; line-height: 1.1; margin-top: 10px; }
+.xp-co { color: var(--soft); margin-top: 6px; display: flex; align-items: center; gap: 10px; }
+.xp-co::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: var(--c); }
+.xp-text ul { margin: 18px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.xp-text li { color: var(--soft); line-height: 1.6; padding-left: 18px; position: relative; }
+.xp-text li::before { content: "→"; position: absolute; left: 0; color: var(--c); filter: brightness(.8); }
+.xp-hint { margin-top: 16px; font: 12px var(--mono); color: var(--muted); }
+
+.art { position: relative; height: 320px; border-radius: 20px; overflow: hidden; background: var(--tile); border: 1px solid var(--line); }
+.art-svg { width: 100%; height: 100%; display: block; }
+.art-svg text { font-family: var(--mono); font-size: 13px; fill: var(--ink); }
+.art-cap { font-size: 11px !important; fill: var(--muted) !important; }
+
+/* agent loop */
+.loop-ring { fill: none; stroke: var(--line); stroke-width: 2; stroke-dasharray: 4 6; }
+.loop-dot { fill: var(--c); filter: brightness(.85); }
+.loop-core { fill: var(--ink); }
+.loop-core-t { fill: var(--bg) !important; font-family: var(--serif) !important; font-size: 20px !important; }
+.loop-step rect { fill: var(--card); stroke: var(--line); stroke-width: 1.5; }
+.loop-step { animation: step 6s infinite; }
+@keyframes step { 0%, 22% { opacity: 1; } 30%, 100% { opacity: .45; } }
+.loop-step rect { transition: fill .3s; }
+
+/* pipeline */
+.pipe-line { fill: none; stroke: var(--line); stroke-width: 2; }
+.pipe-node rect { fill: var(--card); stroke: var(--line); stroke-width: 1.5; }
+.pipe-node.out rect { stroke: var(--c); }
+.pipe-small { font-size: 11px !important; fill: var(--soft) !important; }
+.pipe-slot { fill: var(--c) !important; stroke: none !important; animation: slot 1.2s infinite alternate; }
+@keyframes slot { from { opacity: .35; } to { opacity: 1; } }
+.pipe-dot { fill: var(--ink); }
+.pipe-dot.alt { fill: var(--c); filter: brightness(.8); }
+
+/* harmonize */
+.hz { user-select: none; border: 0; }
+.hz-scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hz-obj { position: absolute; z-index: 2; cursor: grab; touch-action: none; transition: filter .25s; filter: drop-shadow(0 6px 10px rgba(0,0,0,.18)); }
+.hz-obj.dragging { cursor: grabbing; transition: none; }
+.hz-toggle { position: absolute; right: 12px; bottom: 12px; z-index: 3; display: flex; padding: 3px; border: 0; border-radius: 999px;
+  background: rgba(20,19,16,.55); backdrop-filter: blur(6px); cursor: pointer; }
+.hz-toggle span { font: 10.5px var(--mono); color: #f2f0ec; padding: 6px 10px; border-radius: 999px; opacity: .7; transition: background .2s, color .2s; }
+.hz-toggle span.sel { background: #f2f0ec; color: #141310; opacity: 1; }
 
 /* ───────── areas: graph ───────── */
 .areas { display: grid; grid-template-columns: 1.1fr 1fr; gap: 4vw; align-items: center; }
@@ -164,13 +191,10 @@ button { font: inherit; color: inherit; }
   .hero { grid-template-columns: 1fr; align-content: center; gap: 28px; padding: 80px 22px 50px; }
   .trace { min-height: 0; font-size: 12px; padding: 16px; }
   .trace-line { white-space: pre-wrap; }
-  .harm { grid-template-columns: 1fr; height: auto; }
-  .band { flex-direction: column; gap: 4px; padding: 16px 20px; }
-  .band-name { font-size: 24px; }
-  .me-card { display: none; }
-  .job { padding: 20px; }
-  .job-head { flex-direction: column; }
-  .job-meta { text-align: left; }
+  .xp-row { grid-template-columns: 1fr; gap: 22px; }
+  .xp-row.flip .xp-text { order: 0; }
+  .xp-text h3 { font-size: 28px; }
+  .art { height: 260px; }
   .areas { grid-template-columns: 1fr; }
   .areas .graph { order: 2; max-width: 420px; margin: 0 auto; }
   .show { height: 700px; }

@@ -28,6 +28,7 @@ export type Job = {
   dates: string;
   where: string;
   points: string[];
+  art: "agent" | "harmonize" | "pipeline"; // which visual sits beside this role
   light: string; // band colour in light mode
   dark: string; // band colour in dark mode
 };
@@ -35,16 +36,21 @@ export type Job = {
 export const jobs: Job[] = [
   {
     company: "Voxket.ai",
+    art: "agent",
     short: "Voxket",
     role: "AI Engineering Intern",
     dates: "Sep 2026 – Present",
     where: "",
-    points: [],
+    points: [
+      "Building production LLM agent systems as a standalone service on FastAPI, Temporal, MongoDB and Redis Streams, with backend capabilities exposed to agents through an MCP server.",
+      "Designing durable, long-running agent workflows with Temporal that survive failures and restarts, and writing agent tools with multiple capabilities, from data lookups to multi-step actions.",
+    ],
     light: "#a7b99a",
     dark: "#3f5233",
   },
   {
     company: "Samsung R&D Institute India",
+    art: "harmonize",
     short: "Samsung R&D",
     role: "Research Intern",
     dates: "May – Jul 2026",
@@ -58,10 +64,11 @@ export const jobs: Job[] = [
   },
   {
     company: "Healthpilot AI",
+    art: "pipeline",
     short: "Healthpilot",
     role: "Software Engineering Intern",
     dates: "Nov 2025 – Apr 2026, Jul – Aug 2026",
-    where: "",
+    where: "Chennai",
     points: [
       "Designed and built a multi-channel notification system for Expo push and WhatsApp.",
       "Built an event-driven notification pipeline on Azure Service Bus queues, with background workers for scheduling and delivery.",
@@ -69,19 +76,6 @@ export const jobs: Job[] = [
     ],
     light: "#d8bf91",
     dark: "#6b5427",
-  },
-  {
-    company: "VIT Chennai",
-    short: "VIT research",
-    role: "Research Intern · Center of NeuroInformatics & School of CS",
-    dates: "May – Sep 2025",
-    where: "Chennai",
-    points: [
-      "Built machine learning classification models on neuroimaging data.",
-      "Built an automated ellipse-fitting pipeline that measures pupil diameter from smartphone images.",
-    ],
-    light: "#c39aa8",
-    dark: "#5a3644",
   },
 ];
 
