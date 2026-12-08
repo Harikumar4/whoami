@@ -36,7 +36,6 @@ export default function Hero() {
       <nav className="fnav fnav-l" aria-label="Sections">
         <a href="#experience">experience</a>
         <a href="#areas">focus</a>
-        <a href="#projects">projects</a>
         <a href="#contact">contact</a>
       </nav>
       <div className="fnav fnav-r">
@@ -49,10 +48,10 @@ export default function Hero() {
       <div className="hero">
         <div className="hero-copy">
           <h1 className={`hero-title serif ${done ? "in" : ""}`}>
-            {profile.name} builds agents that <em>remember</em> and models that <em>see</em>.
+            I build agents that <em>remember</em> and models that <em>see</em>.
           </h1>
           <p className={`hero-sub ${done ? "in" : ""}`}>
-            AI engineer and final-year Computer Science student at VIT Chennai.
+            I'm Harikumar, an AI engineer and final-year Computer Science student at VIT Chennai.
           </p>
         </div>
 
