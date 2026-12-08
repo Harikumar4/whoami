@@ -28,7 +28,7 @@ export default function Contact() {
         <div className="links reveal">
           <a href={profile.linkedin} target="_blank" rel="noreferrer">linkedin ↗</a>
           <a href={profile.github} target="_blank" rel="noreferrer">github ↗</a>
-          <a href={profile.resume} target="_blank" rel="noreferrer">résumé ↗</a>
+          <a href={profile.resume} target="_blank" rel="noreferrer">resume ↗</a>
         </div>
       </section>
 

@@ -40,7 +40,7 @@ export default function Hero() {
       </nav>
       <div className="fnav fnav-r">
         <a className="pill" href={profile.resume} target="_blank" rel="noreferrer">
-          résumé ↓
+          resume ↓
         </a>
         <ThemeToggle />
       </div>
