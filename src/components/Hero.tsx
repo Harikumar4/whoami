@@ -36,6 +36,7 @@ export default function Hero() {
       <nav className="fnav fnav-l" aria-label="Sections">
         <a href="#experience">experience</a>
         <a href="#areas">focus</a>
+        <a href="#projects">projects</a>
         <a href="#contact">contact</a>
       </nav>
       <div className="fnav fnav-r">

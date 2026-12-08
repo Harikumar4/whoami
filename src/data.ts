@@ -119,44 +119,36 @@ export const areas: Area[] = [
 export type Project = {
   name: string;
   type: string;
-  stack: string;
+  stack: string[];
   blurb: string;
   repo: string;
-  scene: [string, string, string]; // background gradient stops
-  blob: string;
-  mock: "terminal" | "rag" | "style";
+  art: "lexi" | "fusion" | "nst"; // which drawing sits on the card
 };
 
 export const projects: Project[] = [
   {
     name: "LexiCrafter",
     type: "Multi-agent system",
-    stack: "LangGraph, Groq, ChromaDB",
-    blurb: "A title in, a researched and proofread book out, with a human approving the outline.",
+    stack: ["LangGraph", "Groq", "ChromaDB"],
+    blurb: "Give it a title and it researches, outlines, writes and proofreads a whole book. A human approves the outline before any writing starts.",
     repo: "https://github.com/Harikumar4/LexiCrafter",
-    scene: ["#3f5a33", "#8faa6e", "#d9dfb8"],
-    blob: "#c89b4a",
-    mock: "terminal",
+    art: "lexi",
   },
   {
     name: "FusionFlow",
     type: "Multi-modal RAG",
-    stack: "Streamlit, BLIP, ChromaDB",
-    blurb: "Ask questions about a PDF's text, tables and images, and get answers with page citations.",
+    stack: ["Streamlit", "BLIP", "ChromaDB"],
+    blurb: "Ask questions about a PDF's text, tables and images, and get answers that cite the page they came from.",
     repo: "https://github.com/Harikumar4/FusionFlow",
-    scene: ["#1d3654", "#3f6f9e", "#a9c3dc"],
-    blob: "#9cbf82",
-    mock: "rag",
+    art: "fusion",
   },
   {
     name: "Neural Style Transfer",
     type: "Computer vision",
-    stack: "TensorFlow, VGG-19",
-    blurb: "A reimplementation of Gatys et al.: the content of one image painted in the style of another.",
+    stack: ["TensorFlow", "VGG-19"],
+    blurb: "A reimplementation of Gatys et al.: the content of one image, painted in the style of another.",
     repo: "https://github.com/Harikumar4/neural-style-transfer",
-    scene: ["#5a3644", "#a8667c", "#e6c6cf"],
-    blob: "#2f5a8c",
-    mock: "style",
+    art: "nst",
   },
 ];
 
